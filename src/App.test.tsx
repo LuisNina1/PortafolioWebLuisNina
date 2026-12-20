@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { projects } from './data/projects'
 
 function renderAt(path: string) {
   return render(
@@ -31,6 +32,52 @@ describe('home', () => {
       'experiencia',
       'contacto',
     ])
+  })
+})
+
+describe('página de proyecto', () => {
+  it('con un slug válido muestra el título del proyecto', () => {
+    const project = projects[0]
+    renderAt(`/proyectos/${project.slug}`)
+    expect(
+      screen.getByRole('heading', { level: 1, name: project.title }),
+    ).toBeInTheDocument()
+  })
+
+  it('con un slug inválido muestra la 404', () => {
+    renderAt('/proyectos/slug-inexistente')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('proyectos destacados', () => {
+  it('la home muestra solo los proyectos con featured: true', () => {
+    renderAt('/')
+    for (const project of projects) {
+      const card = screen.queryByRole('link', { name: project.title })
+      if (project.featured) expect(card).toBeInTheDocument()
+      else expect(card).not.toBeInTheDocument()
+    }
+  })
+
+  it('al pulsar una tarjeta abre la página del proyecto', () => {
+    const project = projects.find((item) => item.featured)!
+    renderAt('/')
+    fireEvent.click(screen.getByRole('link', { name: project.title }))
+    expect(
+      screen.getByRole('heading', { level: 1, name: project.title }),
+    ).toBeInTheDocument()
+  })
+})
+
+describe('ruta no definida', () => {
+  it('muestra la 404', () => {
+    renderAt('/abc')
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
+    ).toBeInTheDocument()
   })
 })
 
