@@ -26,7 +26,7 @@ El usuario todavía no tiene contenido real. Por eso el sitio se construye con d
 - Textos del sitio redactados con la skill `taste-copywriting`, en español.
 - Animaciones sutiles con CSS que se desactivan con `prefers-reduced-motion`.
 - SEO básico: `<title>` y `<meta name="description">` por ruta, Open Graph, favicon.
-- ESLint + Prettier configurados con scripts `lint` y `format`.
+- oxlint + Prettier configurados con scripts `lint` y `format`.
 - Vitest + Testing Library con tests de datos y de rutas.
 - `vercel.json` con rewrite para que las rutas de la SPA funcionen al recargar.
 
@@ -114,7 +114,7 @@ Convenciones:
 
 1. **Scaffold.** Crear el proyecto con `npm create vite@latest . -- --template react-ts`. Borrar el contenido de demo. Verificación: `npm run dev` muestra una página vacía sin errores en consola.
 2. **Tailwind.** Instalar y configurar Tailwind CSS con su plugin de Vite. Importarlo en `src/index.css`. Verificación: una clase de Tailwind cambia el estilo en el navegador.
-3. **ESLint + Prettier.** Ajustar la config de ESLint de Vite, añadir Prettier y `eslint-config-prettier`. Scripts `lint` y `format` en `package.json`. Verificación: `npm run lint` pasa sin errores.
+3. **oxlint + Prettier.** Mantener el oxlint que trae la plantilla de Vite (ignorando `.claude` y `dist`) y añadir Prettier. Scripts `lint` y `format` en `package.json`. Verificación: `npm run lint` pasa sin errores.
 4. **Vitest.** Instalar Vitest, `@testing-library/react`, `@testing-library/jest-dom` y `jsdom`. Script `test`. Un test trivial pasa. Verificación: `npm test` en verde.
 5. **Tipos y datos.** Crear `src/types/content.ts` y los cuatro archivos de `src/data/` con datos `[PLACEHOLDER]`. Añadir imágenes y `cv.pdf` de ejemplo en `public/`. Test `src/data/data.test.ts`: slugs únicos y en kebab-case, al menos un proyecto `featured`, fechas `YYYY-MM` válidas.
 6. **Router y layout.** Instalar `react-router-dom`. Crear `src/App.tsx` con las rutas `/`, `/proyectos/:slug` y `*`. Crear `src/components/Layout.tsx` con `Header` (nombre + enlaces a secciones de la home) y `Footer`. Crear `src/pages/HomePage.tsx`, `src/pages/ProjectPage.tsx` y `src/pages/NotFoundPage.tsx` como esqueletos. Verificación: las tres rutas se ven en el navegador.
@@ -171,7 +171,8 @@ Convenciones:
 - **No:** Framer Motion. Peso extra para un MVP.
 - **Sí:** solo español. El inglés va en una spec de i18n.
 - **Sí:** placeholders marcados con `[PLACEHOLDER]`. El usuario no tiene contenido todavía y el prefijo los hace visibles.
-- **Sí:** ESLint + Prettier + Vitest desde el inicio. Más barato que añadirlos después.
+- **Sí:** linter + Prettier + Vitest desde el inicio. Más barato que añadirlos después.
+- **Sí:** oxlint en lugar de ESLint, y TypeScript 7. La plantilla de Vite trae TypeScript 7 y oxlint; `typescript-eslint` todavía no soporta TypeScript 7. No se usa `eslint-config-prettier`: oxlint no activa reglas de estilo. (Decidido al implementar el paso 3.)
 - **No:** auditoría de accesibilidad formal. Se usa HTML semántico, pero la verificación AA va en otra spec.
 - **Sí:** Vercel como destino. Despliegue automático desde GitHub; solo requiere `vercel.json` en el código.
 
