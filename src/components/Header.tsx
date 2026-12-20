@@ -13,13 +13,20 @@ const sections = [
 
 function Header() {
   return (
-    <header>
-      <nav aria-label="Principal">
-        <Link to="/">{profile.name}</Link>
-        <ul>
+    <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
+      <nav
+        aria-label="Principal"
+        className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-2 px-gutter py-4"
+      >
+        <Link to="/" className="text-lg font-bold tracking-tight">
+          {profile.name}
+        </Link>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base font-medium text-muted">
           {sections.map(({ id, label }) => (
             <li key={id}>
-              <Link to={`/#${id}`}>{label}</Link>
+              <Link to={`/#${id}`} className="hover:text-ink">
+                {label}
+              </Link>
             </li>
           ))}
         </ul>

@@ -4,13 +4,13 @@ import Header from './Header'
 
 function Layout() {
   return (
-    <>
+    <div className="flex min-h-svh flex-col">
       <Header />
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
 

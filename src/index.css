@@ -1,1 +1,81 @@
 @import 'tailwindcss';
+
+/*
+ * Dirección visual (design-taste-frontend, tipo "portfolio", apertura "specimen"):
+ * una sola familia, Instrument Sans, con el nombre como pieza principal.
+ * Tinta casi negra sobre papel gris claro, un acento verde azulado profundo
+ * para acciones y enlaces. Un solo tema.
+ *
+ * Fuente: Instrument Sans (variable, pesos 400–700), servida en local desde
+ * /public/fonts. Licencia SIL Open Font License 1.1 en /public/fonts/OFL.txt.
+ */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/InstrumentSans-Variable.woff2') format('woff2');
+}
+
+@theme {
+  /* Tipografía */
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 1.4rem + 5.2vw, 6.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-heading: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 700;
+
+  --text-lead: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+
+  /* Color */
+  --color-paper: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #18191c;
+  --color-muted: #5b5e66;
+  --color-line: #dcdcd6;
+  --color-accent: #1d5c58;
+  --color-accent-ink: #ffffff;
+
+  /* Espaciado y medidas */
+  --spacing-gutter: clamp(1.25rem, 3.8vw, 6rem);
+  --spacing-section: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --container-page: 84rem;
+  --container-prose: 41rem;
+
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}

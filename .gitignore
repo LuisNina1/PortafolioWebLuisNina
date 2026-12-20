@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Salida de la skill design-taste-frontend
+.taste-skill
