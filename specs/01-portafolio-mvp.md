@@ -15,7 +15,7 @@ El usuario todavía no tiene contenido real. Por eso el sitio se construye con d
 
 **Dentro:**
 
-- Proyecto Vite + React 18 + TypeScript (modo estricto).
+- Proyecto Vite + React 19 + TypeScript (modo estricto).
 - Tailwind CSS como sistema de estilos.
 - React Router con tres rutas: `/`, `/proyectos/:slug` y `*` (404).
 - Home con seis secciones en este orden: Hero, Sobre mí, Proyectos destacados, Stack, Experiencia, Contacto.
@@ -157,6 +157,7 @@ Convenciones:
 
 - **Sí:** Vite + React + TypeScript. Elección del usuario; muestra el stack React que usa como Full Stack.
 - **No:** Astro o Next.js. Se consideraron; el usuario prefirió una SPA en React.
+- **Sí:** React 19 en lugar de React 18. Es la versión que instala hoy la plantilla de Vite; no cambia nada de lo que pide esta spec. (Decidido al implementar el paso 1.)
 - **Sí:** React Router con `/`, `/proyectos/:slug` y 404. Permite casos de estudio enlazables sin multiplicar páginas.
 - **No:** rutas separadas para `/sobre-mi` o `/proyectos`. Más páginas que mantener sin valor en el MVP.
 - **Sí:** Tailwind CSS. Rápido, con tokens centralizados.
