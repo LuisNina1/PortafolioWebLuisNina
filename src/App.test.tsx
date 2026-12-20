@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import { profile } from './data/profile'
 import { projects } from './data/projects'
 
 function renderAt(path: string) {
@@ -78,6 +79,27 @@ describe('ruta no definida', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
     ).toBeInTheDocument()
+  })
+})
+
+describe('título por ruta', () => {
+  it('sigue el patrón de cada página', () => {
+    const project = projects[0]
+    const cases: [string, string][] = [
+      ['/', `${profile.name} — ${profile.role}`],
+      [`/proyectos/${project.slug}`, `${project.title} — ${profile.name}`],
+      ['/abc', `Página no encontrada — ${profile.name}`],
+    ]
+    for (const [path, title] of cases) {
+      const { unmount } = renderAt(path)
+      expect(document.title).toBe(title)
+      unmount()
+    }
+  })
+
+  it('el proyecto inexistente usa el título de la 404', () => {
+    renderAt('/proyectos/slug-inexistente')
+    expect(document.title).toBe(`Página no encontrada — ${profile.name}`)
   })
 })
 

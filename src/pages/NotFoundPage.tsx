@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
+import { profile } from '../data/profile'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
 function NotFoundPage() {
+  useDocumentMeta({
+    title: `Página no encontrada — ${profile.name}`,
+    description: 'No hay ninguna página en esta dirección.',
+  })
+
   return (
     <section className="mx-auto grid max-w-page content-start gap-6 px-gutter py-section">
       <h1 className="text-display text-balance">Página no encontrada</h1>

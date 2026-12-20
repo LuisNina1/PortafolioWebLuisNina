@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
+import { profile } from '../data/profile'
 import { projects } from '../data/projects'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import type { Project } from '../types/content'
 import NotFoundPage from './NotFoundPage'
 
 function ProjectPage() {
@@ -7,6 +10,14 @@ function ProjectPage() {
   const project = projects.find((item) => item.slug === slug)
 
   if (!project) return <NotFoundPage />
+  return <ProjectDetail project={project} />
+}
+
+function ProjectDetail({ project }: { project: Project }) {
+  useDocumentMeta({
+    title: `${project.title} — ${profile.name}`,
+    description: project.summary,
+  })
 
   const links = [
     { label: 'Ver el código', href: project.repoUrl },
