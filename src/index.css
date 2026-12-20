@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('./');
 
 /*
  * Dirección visual (design-taste-frontend, tipo "portfolio", apertura "specimen"):
@@ -86,5 +86,67 @@
     align-items: center;
     justify-content: center;
     min-block-size: 3rem;
+  }
+}
+
+/*
+ * Animaciones: solo si el sistema no pide reducir el movimiento.
+ * Fuera de este bloque no hay ninguna transición ni animación.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .link,
+  .button {
+    transition:
+      color 160ms ease-out,
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      text-decoration-color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  .button:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .card-image,
+  .card-more {
+    transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card:hover .card-image,
+  .card:focus-within .card-image {
+    transform: scale(1.025);
+  }
+
+  .card:hover .card-more,
+  .card:focus-within .card-more {
+    transform: translateX(0.25rem);
+  }
+
+  .hero-reveal > * {
+    animation: hero-reveal 640ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .hero-reveal > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .hero-reveal > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .hero-reveal > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  @keyframes hero-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
   }
 }

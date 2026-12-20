@@ -36,7 +36,7 @@ function ProjectDetail({ project }: { project: Project }) {
       </Link>
 
       <header className="grid gap-6">
-        <h1 className="max-w-[20ch] text-display text-balance">
+        <h1 className="max-w-[20ch] text-display text-balance [overflow-wrap:anywhere]">
           {project.title}
         </h1>
         <p className="max-w-prose text-lead text-pretty text-muted">
