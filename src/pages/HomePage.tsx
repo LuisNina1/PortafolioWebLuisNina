@@ -1,6 +1,13 @@
-// Esqueleto: las secciones se añaden en los pasos 8 a 12.
+import About from '../components/sections/About'
+import Hero from '../components/sections/Hero'
+
 function HomePage() {
-  return <h1>Inicio</h1>
+  return (
+    <>
+      <Hero />
+      <About />
+    </>
+  )
 }
 
 export default HomePage

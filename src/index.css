@@ -79,3 +79,12 @@
     outline-offset: 3px;
   }
 }
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3rem;
+  }
+}
