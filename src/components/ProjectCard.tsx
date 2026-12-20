@@ -38,7 +38,7 @@ function ProjectCard({ project, large = false }: ProjectCardProps) {
         </h3>
         <p className="max-w-prose text-pretty text-muted">{project.summary}</p>
         <p className="card-more font-semibold text-accent" aria-hidden="true">
-          Ver el caso
+          Ver caso de estudio
         </p>
       </div>
     </article>

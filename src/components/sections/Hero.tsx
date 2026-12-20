@@ -23,7 +23,7 @@ function Hero() {
           href="#contacto"
           className="button rounded-control border border-ink/25 px-6 py-3.5 font-semibold hover:border-ink"
         >
-          Contactar
+          Escríbeme
         </a>
       </div>
     </section>

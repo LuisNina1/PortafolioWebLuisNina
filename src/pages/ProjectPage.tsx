@@ -21,7 +21,7 @@ function ProjectPage() {
         to="/#proyectos"
         className="link w-fit font-medium text-muted hover:text-ink"
       >
-        ← Todos los proyectos
+        Volver a proyectos
       </Link>
 
       <header className="grid gap-6">
@@ -91,7 +91,7 @@ function ProjectPage() {
           {project.highlights.length > 0 && (
             <section aria-labelledby="highlights-title" className="grid gap-4">
               <h2 id="highlights-title" className="text-2xl font-bold">
-                Lo más destacado
+                Logros y decisiones
               </h2>
               <ul className="grid list-disc gap-2 pl-5 marker:text-accent">
                 {project.highlights.map((highlight) => (
