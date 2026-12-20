@@ -1,6 +1,6 @@
 # SPEC 01 — MVP del portafolio web Full Stack
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** —
 > **Fecha:** 2026-12-20
 > **Objetivo:** Construir un portafolio Full Stack con una home por secciones y páginas de detalle de proyecto, en Vite + React + TypeScript, con el contenido en archivos de datos locales.
